@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIVO Command Center · Live Trading Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0e11;
+  --card: #111417;
+  --border: #1e2329;
+  --green: #0ecb81;
+  --red: #f6465d;
+  --blue: #3861fb;
+  --text: #eaecef;
+  --muted: #848e9c;
+  --accent: #f0b90b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; padding: 24px; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.5px; }
+.subtitle { color: var(--muted); font-size: 0.875rem; margin-top: 4px; }
+.live-dot { display: inline-block; width: 8px; height: 8px; background: var(--green); border-radius: 50%; margin-right: 8px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.card-title { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.balance { font-size: 2rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.positive { color: var(--green); }
+.negative { color: var(--red); }
+.sub { font-size: 0.875rem; color: var(--muted); margin-top: 4px; }
+.bot-card { position: relative; }
+.status { position: absolute; top: 16px; right: 16px; font-size: 0.7rem; padding: 4px 8px; border-radius: 999px; background: #1a2e22; color: var(--green); }
+.status.offline { background: #2e1a1a; color: var(--red); }
+.status.dryrun { background: #2e2a1a; color: var(--accent); }
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.footer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 48px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1><span class="live-dot"></span>RIVO Command Center</h1>
+    <div class="subtitle">Autonomous Multi-Agent Live Trading Terminal · America/Denver</div>
+  </div>
+  <div class="mono" id="clock" style="font-size: 1.1rem;"></div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Chase Business Checking ···7259</div>
+    <div class="balance">$2,014.72</div>
+    <div class="sub">Available: $4,806.85</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Kalshi Bot Live (Nov 1-14)</div>
+    <div class="balance negative">-$222.02</div>
+    <div class="sub">50 trades · 45W / 5L · Dry-run since Nov 6</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Manual Live Known P&L</div>
+    <div class="balance negative">-$199.13</div>
+    <div class="sub">31 known fills · Incomplete days noted</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Paper Simulation</div>
+    <div class="balance negative">$366.50</div>
+    <div class="sub">Started $400 · Cum P&L -$33.50</div>
+  </div>
+</div>
+
+<h2 style="margin-bottom: 16px; font-size: 1.25rem;">Bot Status</h2>
+<div class="grid">
+  <div class="card bot-card">
+    <div class="status dryrun">DRY-RUN</div>
+    <div class="card-title">Kalshi BTC 15m Bot</div>
+    <div style="font-size: 1.1rem; margin: 8px 0;">RIVO Trading Bot</div>
+    <div class="sub">Last live: Nov 6 05:45 MST<br>Operating: Paper / Dry-run</div>
+  </div>
+  <div class="card bot-card">
+    <div class="status">ACTIVE</div>
+    <div class="card-title">Apex Trader Funding</div>
+    <div style="font-size: 1.1rem; margin: 8px 0;">Quant Ultimate / MES-ES</div>
+    <div class="sub">Futures day trading · Performance Account</div>
+  </div>
+  <div class="card bot-card">
+    <div class="status">ACTIVE</div>
+    <div class="card-title">Vestmarket Funded</div>
+    <div style="font-size: 1.1rem; margin: 8px 0;">USDC Payouts</div>
+    <div class="sub">Drawdown rules active · Multiple accounts</div>
+  </div>
+  <div class="card bot-card">
+    <div class="status offline">STANDBY</div>
+    <div class="card-title">Additional Agents</div>
+    <div style="font-size: 1.1rem; margin: 8px 0;">Multi-Agent Orchestrator</div>
+    <div class="sub">Awaiting live credentials</div>
+  </div>
+</div>
+
+<h2 style="margin: 32px 0 16px; font-size: 1.25rem;">November 2026 Session P&L (America/Denver)</h2>
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Bot Live P&L</th>
+        <th>Bot Cum</th>
+        <th>Manual Known</th>
+        <th>Paper P&L</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody id="pnl-table">
+      <!-- Populated by JS from embedded data -->
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  RIVO Command Center V1.0 · Data sourced from Google Drive Kalshi CSVs (Nov 1-14 2026) and Finance integration · Not financial advice · Built for Christian Younan<br>
+  Last data refresh: 2026-11-14 · Live bank balance as of deployment
+</div>
+
+<script>
+const sessionData = [
+  {date: '2026-11-01', bot: -78.39, botCum: -78.39, manual: -251.75, paper: 0, notes: 'Complete'},
+  {date: '2026-11-02', bot: -73.33, botCum: -151.72, manual: 0, paper: 0, notes: 'Complete'},
+  {date: '2026-11-03', bot: 86.11, botCum: -65.61, manual: 0, paper: 0, notes: 'Complete'},
+  {date: '2026-11-04', bot: -161.13, botCum: -226.74, manual: 37.64, paper: 0, notes: 'Complete'},
+  {date: '2026-11-05', bot: -89.27, botCum: -316.01, manual: 0, paper: 0, notes: 'Complete'},
+  {date: '2026-11-06', bot: 93.99, botCum: -222.02, manual: 0, paper: 4.84, notes: 'Gaps / incomplete manual'},
+  {date: '2026-11-07', bot: 0, botCum: -222.02, manual: 0, paper: 3.14, notes: 'Paper only'},
+  {date: '2026-11-08', bot: 0, botCum: -222.02, manual: 130.92, paper: 0, notes: 'Gaps'},
+  {date: '2026-11-09', bot: 0, botCum: -222.02, manual: 0, paper: 3.71, notes: 'Paper only'},
+  {date: '2026-11-10', bot: 0, botCum: -222.02, manual: -115.94, paper: 8.18, notes: 'Incomplete'},
+  {date: '2026-11-11', bot: 0, botCum: -222.02, manual: 0, paper: -21.03, notes: 'Paper only'},
+  {date: '2026-11-12', bot: 0, botCum: -222.02, manual: 0, paper: 0, notes: 'Paper unfilled'},
+  {date: '2026-11-13', bot: 0, botCum: -222.02, manual: 0, paper: 6.56, notes: 'Paper only'},
+  {date: '2026-11-14', bot: 0, botCum: -222.02, manual: 0, paper: -38.90, notes: 'Paper only'}
+];
+
+function formatPnl(n) {
+  const cls = n > 0 ? 'positive' : n < 0 ? 'negative' : '';
+  const sign = n > 0 ? '+' : '';
+  return `<span class="${cls}">${sign}${n.toFixed(2)}</span>`;
+}
+
+const tbody = document.getElementById('pnl-table');
+sessionData.forEach(row => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="mono">${row.date}</td>
+    <td class="mono">${formatPnl(row.bot)}</td>
+    <td class="mono">${formatPnl(row.botCum)}</td>
+    <td class="mono">${formatPnl(row.manual)}</td>
+    <td class="mono">${formatPnl(row.paper)}</td>
+    <td>${row.notes}</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+function updateClock() {
+  const now = new Date().toLocaleString('en-US', { timeZone: 'America/Denver', hour12: false, weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  document.getElementById('clock').textContent = now + ' MST';
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
